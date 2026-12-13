@@ -13,10 +13,10 @@
 ## 3. Скопируйте файлы
 Откройте `cstrike` из архива и скопируйте всё её содержимое в `cstrike` игры. Разрешите объединение папок и замену совпадающих файлов.
 Проверьте два примера:
-- `cstrike/maps/adv_yandex_xyin9.bsp`
-- `cstrike/addons/amxmodx/plugins/yx_xyin9.amxx`
+- `cstrike/maps/yandex_xyin9_v-kazual.bsp`
+- `cstrike/addons/amxmodx/plugins/yx_k_xyin9.amxx`
 Ошибочный путь: `cstrike/cstrike/maps/...`. Дополнительную папку cstrike создавать не нужно.
-WAD должен лежать прямо в `cstrike/yx_xyin9.wad`, а не в maps.
+WAD должен лежать прямо в `cstrike/yx_k_xyin9.wad`, а не в maps.
 
 ### Таблица размещения файлов
 
@@ -24,17 +24,16 @@ WAD должен лежать прямо в `cstrike/yx_xyin9.wad`, а не в m
 
 | Из папки `cstrike` в архиве | Куда в игре |
 |---|---|
-| `maps/adv_yandex_xyin9.bsp` | `cstrike/maps/adv_yandex_xyin9.bsp` |
-| `maps/adv_yandex_xyin9.res` | `cstrike/maps/adv_yandex_xyin9.res` |
-| `yx_xyin9.wad` | `cstrike/yx_xyin9.wad` — прямо в корень cstrike |
-| `addons/amxmodx/plugins/yx_xyin9.amxx` | `cstrike/addons/amxmodx/plugins/yx_xyin9.amxx` |
+| `maps/yandex_xyin9_v-kazual.bsp` | `cstrike/maps/yandex_xyin9_v-kazual.bsp` |
+| `maps/yandex_xyin9_v-kazual.res` | `cstrike/maps/yandex_xyin9_v-kazual.res` |
+| `yx_k_xyin9.wad` | `cstrike/yx_k_xyin9.wad` — прямо в корень cstrike |
+| `addons/amxmodx/plugins/yx_k_xyin9.amxx` | `cstrike/addons/amxmodx/plugins/yx_k_xyin9.amxx` |
 | Папка `models/yx_xyin9` целиком | `cstrike/models/yx_xyin9` |
 | Папка `sprites/yx_xyin9` целиком | `cstrike/sprites/yx_xyin9` |
 | Папка `sound/yx_xyin9` целиком, со всеми вложенными папками | `cstrike/sound/yx_xyin9` |
 | Все шесть файлов `gfx/env/yx_xyin9*.tga` | `cstrike/gfx/env/` |
 
-Проще всего скопировать **всё содержимое cstrike из архива в cstrike игры** с объединением папок. Не создавайте `cstrike/cstrike` и не переносите файлы моделей/звуков из их подпапок.
-
+Проще всего скопировать **всё содержимое cstrike из архива в cstrike игры** с объединением папок. Не создавайте `cstrike/cstrike` и не переносите файлы моделей/звуков из их подпапок. Если v1.0.1 уже установлена, общие папки `models`, `sprites`, `sound` и `gfx` можно не копировать — они не менялись.
 
 README, VERSION и другие документы из корня архива копировать в игровые папки не нужно — оставьте их для справки.
 
@@ -42,19 +41,19 @@ README, VERSION и другие документы из корня архива 
 Откройте Блокнотом `cstrike/addons/amxmodx/configs/plugins.ini`.
 Добавьте в конце отдельную строку и сохраните файл:
 ```text
-yx_xyin9.amxx
+yx_k_xyin9.amxx
 ```
-Если строка уже есть, второй раз не добавляйте. Если ранее использовался `adventure_trust.amxx`, поставьте `;` в начале старой строки. Одновременно два варианта плагина включать нельзя.
+Если строка `yx_xyin9.amxx` уже есть, **замените** её на новую, а не добавляйте вторую. Если ранее использовался `adventure_trust.amxx`, поставьте `;` в начале старой строки. Одновременно два варианта плагина включать нельзя: оба определяют свою карту по одним и тем же маркерам BSP.
 Не сохраняйте файл под именем `plugins.ini.txt` — в Проводнике включите отображение расширений файлов.
 
 ## 5. Проверьте модули
-Плагину нужны стандартные модули `fakemeta` и `hamsandwich`. AMX Mod X обычно загружает их автоматически.
-Если далее будет ошибка о модуле, откройте `addons/amxmodx/configs/modules.ini` и уберите `;` перед строками `fakemeta` и `hamsandwich`, если они отключены. Перезапустите игру.
+Плагину нужны модули `engine`, `fakemeta` и `hamsandwich`. AMX Mod X обычно загружает их автоматически.
+Если появится ошибка о модуле, откройте `addons/amxmodx/configs/modules.ini` и уберите `;` перед строками `engine`, `fakemeta` и `hamsandwich`. Перезапустите игру.
 
 ## 6. Запустите карту
 Перезапустите CS 1.6. Откройте консоль клавишей `~` (обычно клавиша Ё) и введите:
 ```text
-map adv_yandex_xyin9
+map yandex_xyin9_v-kazual
 ```
 Команда завершает текущую локальную игру и запускает эту карту. Если консоль не открывается, добавьте `-console` в параметры запуска игры и перезапустите её.
 
@@ -64,11 +63,11 @@ map adv_yandex_xyin9
 amxx plugins
 amxx modules
 ```
-У `yx_xyin9.amxx` нормальны статусы `running` и `debug`: `debug` означает, что плагин работает с включённой отладкой, это не ошибка загрузки. Сам статус не гарантирует отсутствие ошибок во время игры.
+У `yx_k_xyin9.amxx` нормальны статусы `running` и `debug`: `debug` означает, что плагин работает с включённой отладкой, это не ошибка загрузки. Сам статус не гарантирует отсутствие ошибок во время игры.
 
 Статус отображается в консоли после `amxx plugins`, а не в файле plugins.ini. Чтобы включить отладку, в plugins.ini вместо обычной строки можно использовать:
 ```text
-yx_xyin9.amxx debug
+yx_k_xyin9.amxx debug
 ```
 Не добавляйте вторую строку того же плагина — замените существующую. Отладка помогает получить подробности ошибок в журнале. [Документация AMX Mod X](https://wiki.alliedmods.net/Debugging_Plugins_%28AMX_Mod_X%29).
 

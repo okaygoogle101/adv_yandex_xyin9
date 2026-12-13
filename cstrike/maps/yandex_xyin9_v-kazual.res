@@ -1,4 +1,4 @@
-yx_xyin9.wad
+yx_k_xyin9.wad
 gfx/env/yx_xyin9bk.tga
 gfx/env/yx_xyin9dn.tga
 gfx/env/yx_xyin9ft.tga
